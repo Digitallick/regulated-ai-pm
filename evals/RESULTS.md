@@ -46,11 +46,11 @@ These are the next fixes.
 - **The baseline is told to use a skill it does not have.** Both arms get the same prompt, which names the skill. Without the plugin, some responses say the skill is missing and then answer from general knowledge. This is how `claude plugin eval` compares arms, and it measures what a user of the plugin gets over the same request without it. It is not a comparison against a carefully prompted model.
 - **Format credit.** The baseline earns some of its trap score from the format check, not from catching the trap.
 - **Trap graders reward structure as well as insight.** Some trap judges require the catch to be actionable: an owner, a mitigation, a triage label. Reading the baseline outputs shows it sometimes noticed the problem but did not make it actionable. In the pre-mortem trap it named the absent compliance reviewer as the most likely failure in both runs, with no owner or mitigation, and was graded a miss. In the eval-plan trap it kept the 90% bar and added per-category floors instead of rejecting the bar. The trap difference therefore measures whether problems are caught and handled the way a launch review needs, not detection alone.
-- **Judge.** LLM judges are checked against human labels in the next section.
+- **Judge.** The LLM judge has not yet been validated against human labels (see below).
 
 ## Judge check
 
-Pending: 20 judge decisions, sampled evenly across skills, arms and verdicts, are being labelled by hand.
+Not yet done. The judge has not been checked against human labels for this run, so treat the scores as unvalidated. A 20-item labelling sample (balanced across skills, arms and verdicts) is prepared; results will be added here. One spot check was done by hand while reading outputs: the pre-mortem and eval-plan trap misses in the baseline were confirmed by reading the responses, and the grader's strictness on those is described above.
 
 ## Earlier attempt
 
