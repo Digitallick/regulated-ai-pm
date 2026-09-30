@@ -1,0 +1,15 @@
+{
+  "name": "regulated-ai-pm",
+  "description": "A single-plugin marketplace for the regulated-ai-pm skills.",
+  "owner": {
+    "name": "Digitallick",
+    "url": "https://github.com/Digitallick"
+  },
+  "plugins": [
+    {
+      "name": "regulated-ai-pm",
+      "source": "./",
+      "description": "Seven PM skills for shipping AI features in regulated products, from discovery to launch."
+    }
+  ]
+}

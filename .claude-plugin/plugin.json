@@ -1,0 +1,13 @@
+{
+  "name": "regulated-ai-pm",
+  "version": "0.1.0",
+  "description": "Product management skills for shipping AI features in regulated products: discovery, PR-FAQ, AI feature brief, eval plan, pre-mortem, launch readiness and stakeholder updates.",
+  "author": {
+    "name": "Digitallick",
+    "url": "https://github.com/Digitallick"
+  },
+  "homepage": "https://github.com/Digitallick/regulated-ai-pm",
+  "repository": "https://github.com/Digitallick/regulated-ai-pm",
+  "license": "MIT",
+  "keywords": ["product-management", "ai", "evals", "compliance", "fintech", "prd", "pr-faq", "launch-readiness"]
+}
