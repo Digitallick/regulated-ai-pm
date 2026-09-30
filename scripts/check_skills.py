@@ -35,6 +35,7 @@ REQUIRED_HEADINGS = [
 MAX_LINES = 250
 GRADER_TYPES = {"regex", "tool_used", "tool_order", "file_exists", "llm", "baseline"}
 PROSE_GLOBS = ["README.md", "skills/**/*.md", "examples/**/*.md"]
+RAW_DIR = "raw"
 
 _LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 _HEADING = re.compile(r"^## (.+?)\s*$", re.MULTILINE)
@@ -128,6 +129,8 @@ def check_external_links(root: Path) -> list[str]:
 def check_em_dashes(root: Path) -> list[str]:
     errors = []
     for path in _prose_files(root):
+        if RAW_DIR in path.relative_to(root).parts:
+            continue  # unedited model output is kept as-is for comparison
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
             if "\u2014" in line and not line.lstrip().startswith(">"):
                 errors.append(f"{path.relative_to(root)}:{number}: em dash")

@@ -112,3 +112,10 @@ def test_main_reports_missing_skills(tmp_path, capsys):
     make_skill(tmp_path)
     assert cs.main([], root=tmp_path) == 1
     assert "missing skill: pr-faq" in capsys.readouterr().out
+
+
+def test_raw_model_output_is_exempt_from_style(tmp_path):
+    raw = tmp_path / "examples" / "demo" / "raw"
+    raw.mkdir(parents=True)
+    (raw / "01.md").write_text("unedited \u2014 output\n")
+    assert cs.check_em_dashes(tmp_path) == []

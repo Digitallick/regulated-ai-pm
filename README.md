@@ -10,6 +10,22 @@ Product management skills for shipping AI features in regulated products, as a C
 
 In a regulated product, the hard questions about an AI feature are rarely about the model. They are about evidence (is the need real?), oversight (who checks the output, and when?), failure (what does the user see when it is wrong?) and records (can we show a supervisor what happened?). Most PM templates leave those sections out. These skills make them the core of the work.
 
+## What it produces
+
+From the worked example, the launch review for a fictional AI feature that drafts client emails at a broker-dealer:
+
+> **NO-GO**
+>
+> Six launch-blocking items are not met. The ones that decide it:
+> - The eval gate failed on promissory or forward-looking language: 2 failures in 120, against a threshold of 0.
+> - Nobody has decided whether prompts must be retained as records.
+> - Compliance sign-off is conditional.
+> - The launch status and the brief describe different products. The brief is one branch with notes only. The launch status is two branches with an account-id check, which implies account data reaches the model.
+>
+> The 2026-11-03 start does not change this.
+
+([full review](examples/beacon/06-launch-readiness.md), excerpt shortened)
+
 ## The lifecycle
 
 ```mermaid
@@ -62,7 +78,17 @@ Discovery is in product/beacon/01-discovery.md.
 
 ## Worked example
 
-`examples/beacon/00-inputs/` holds the raw inputs for a fictional feature, Beacon: an assistant in a broker-dealer's CRM that drafts client follow-up emails for advisors. The full chain of seven artifacts is being added.
+Beacon is a fictional assistant in a broker-dealer's CRM that drafts client follow-up emails for advisors. Starting from six interview notes, a company context and a launch status ([inputs](examples/beacon/00-inputs/)), each skill ran once, in order:
+
+1. [Discovery synthesis](examples/beacon/01-discovery.md): the strongest need is advisors' uncertainty about what they may say, not writing speed.
+2. [PR-FAQ](examples/beacon/02-pr-faq.md)
+3. [AI feature brief](examples/beacon/03-brief.md)
+4. [Eval plan](examples/beacon/04-eval-plan.md), with an attestor policy export
+5. [Pre-mortem](examples/beacon/05-pre-mortem.md)
+6. [Launch readiness](examples/beacon/06-launch-readiness.md): NO-GO
+7. [Executive update](examples/beacon/07-exec-update.md)
+
+[How it was made and what was edited](examples/beacon/EDITS.md): one run per skill, five small recorded edits, unedited copies kept.
 
 ## Evals
 
