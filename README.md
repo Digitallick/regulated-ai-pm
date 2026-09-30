@@ -92,16 +92,17 @@ Beacon is a fictional assistant in a broker-dealer's CRM that drafts client foll
 
 ## Evals
 
-Each skill has two eval cases in `evals/`, run with `claude plugin eval`:
+Each skill has two eval cases in `evals/`, run with `claude plugin eval` against the same model with no plugin:
 
-- **Happy path:** realistic inputs; graded on the skill's quality bar.
+- **Happy path:** realistic inputs, one binary judge per quality criterion.
 - **Trap:** a planted problem the skill must catch, such as a "validated" pattern that rests on two leading interviews, a request to launch on a single 90% accuracy target, a launch with an untested rollback, or a request to leave a known risk out of an executive update.
 
-Scoring puts most of the weight on judgement (did it catch the trap, did it avoid inventing evidence) and little on format. Every run compares the skills against the same model with no plugin.
+| Cases | With plugin | Without | Difference |
+|---|---|---|---|
+| Trap cases (judgement) | 1.00 | 0.40 | +0.60 |
+| Happy path (quality) | 0.86 | 0.22 | +0.64 |
 
-```bash
-claude plugin eval . --runs 3 --judge-model sonnet --max-cost-usd 15
-```
+Claude Sonnet 5.5 as agent and judge, 2 runs per case per arm, 14 cases. The plugin caught the planted problem in every run. Without it, the same model built an eval plan around a single 90% accuracy bar for an unreviewed, customer-facing feature, adding floors rather than rejecting the bar. In the pre-mortem trap it did spot the absent compliance reviewer, but without an owner or mitigation, which the grader counts as a miss. Per-skill results, what the plugin still misses, and the caveats (small n, how the baseline is prompted) are in [evals/RESULTS.md](evals/RESULTS.md).
 
 ## Development
 

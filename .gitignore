@@ -6,3 +6,4 @@ evals/results/*/report.html
 evals/results/*/runs/
 product/
 .DS_Store
+evals/results/*/
