@@ -78,7 +78,7 @@ def test_broken_relative_link(tmp_path):
 
 
 def test_em_dash_flagged_except_in_quotes(tmp_path):
-    (tmp_path / "README.md").write_text("fine line\nbad — line\n> quoted — title\n")
+    (tmp_path / "README.md").write_text("fine line\nbad \u2014 line\n> quoted \u2014 title\n")
     assert cs.check_em_dashes(tmp_path) == ["README.md:2: em dash"]
 
 

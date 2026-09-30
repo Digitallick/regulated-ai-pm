@@ -129,7 +129,7 @@ def check_em_dashes(root: Path) -> list[str]:
     errors = []
     for path in _prose_files(root):
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
-            if "—" in line and not line.lstrip().startswith(">"):
+            if "\u2014" in line and not line.lstrip().startswith(">"):
                 errors.append(f"{path.relative_to(root)}:{number}: em dash")
     return errors
 
