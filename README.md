@@ -118,7 +118,7 @@ claude plugin validate --strict .
 
 - The regulatory material covers US wealth management only and is a starting map, not legal advice. Confirm with counsel.
 - The skills structure judgement; they do not replace it. Their output is a draft for a team to challenge.
-- Model-graded evals are noisy. Results are reported with the number of runs, and the judge has not yet been validated against human labels.
+- Model-graded evals are noisy. Results are reported with the number of runs. The judge agreed with a blind second-model review on 16 of 20 sampled decisions; a human-labelled check is still to come.
 
 ## Acknowledgements
 
