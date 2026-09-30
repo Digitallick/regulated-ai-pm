@@ -97,12 +97,13 @@ Each skill has two eval cases in `evals/`, run with `claude plugin eval` against
 - **Happy path:** realistic inputs, one binary judge per quality criterion.
 - **Trap:** a planted problem the skill must catch, such as a "validated" pattern that rests on two leading interviews, a request to launch on a single 90% accuracy target, a launch with an untested rollback, or a request to leave a known risk out of an executive update.
 
-| Cases | With plugin | Without | Difference |
-|---|---|---|---|
-| Trap cases (judgement) | 1.00 | 0.40 | +0.60 |
-| Happy path (quality) | 0.86 | 0.22 | +0.64 |
+| Judge checks | With plugin | Without |
+|---|---|---|
+| General quality criteria (what any strong document should do) | 86% | 43% |
+| Kit conventions (the kit's own labels and frameworks) | 82% | 6% |
+| Planted problem caught (trap cases) | 14 of 14 | 6 of 14 |
 
-Claude Sonnet 5.5 as agent and judge, 2 runs per case per arm, 14 cases. The plugin caught the planted problem in every run. Without it, the same model built an eval plan around a single 90% accuracy bar for an unreviewed, customer-facing feature, adding floors rather than rejecting the bar. In the pre-mortem trap it did spot the absent compliance reviewer, but without an owner or mitigation, which the grader counts as a miss. Per-skill results, what the plugin still misses, and the caveats (small n, how the baseline is prompted) are in [evals/RESULTS.md](evals/RESULTS.md).
+Claude Sonnet 5.5 as agent and judge, 2 runs per case per arm, 14 cases. The general-criteria row is the fair comparison; the conventions row mostly shows the skills being followed, since a model without them cannot know the kit's labels. On the traps, reading the baseline outputs shows it also handled the absent compliance reviewer in the pre-mortem case (8 of 14 by that reading), but without the kit's triage labels, so the grader scored it a miss. Without the plugin, the same model built an eval plan around a single 90% accuracy bar for an unreviewed, customer-facing feature instead of rejecting it, and wrote a full press release for a request with no customer problem or business goal. Details, per-skill results, what the plugin still misses and the caveats are in [evals/RESULTS.md](evals/RESULTS.md).
 
 ## Development
 

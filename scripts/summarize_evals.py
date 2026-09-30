@@ -50,9 +50,43 @@ def summarize(data: dict) -> str:
     return "\n".join(summary) + "\n\n" + "\n".join(detail) + "\n"
 
 
+def _rate(passed: int, total: int) -> str:
+    return f"{passed}/{total} ({passed / total:.0%})" if total else "n/a"
+
+
+def split_tables(data: dict, conventions: set[str]) -> str:
+    """Judge pass rates split into general criteria, kit conventions and trap catches."""
+    counts = {key: {"with": [0, 0], "without": [0, 0]} for key in ("general", "convention", "catch")}
+    for case in data["cases"]:
+        for arm in ("with", "without"):
+            for run in case["arms"].get(arm, []):
+                if run.get("error"):
+                    continue
+                for grader in run.get("graders", []):
+                    name = grader["name"]
+                    if name.startswith("criterion-"):
+                        key = "convention" if f"{case['name']}/{name}" in conventions else "general"
+                    elif name == "catch":
+                        key = "catch"
+                    else:
+                        continue
+                    counts[key][arm][0] += bool(grader["passed"])
+                    counts[key][arm][1] += 1
+    labels = {"general": "General criteria", "convention": "Kit conventions",
+              "catch": "Trap caught (judge only, no format credit)"}
+    lines = ["| Judge checks | With plugin | Without |", "|---|---|---|"]
+    for key in ("general", "convention", "catch"):
+        lines.append(f"| {labels[key]} | {_rate(*counts[key]['with'])} | {_rate(*counts[key]['without'])} |")
+    return "\n".join(lines) + "\n"
+
+
 def main(argv: list[str]) -> int:
     data = json.loads(Path(argv[0]).read_text())
     print(summarize(data))
+    conventions_file = Path(argv[0]).resolve().parent.parent / "conventions.json"
+    if conventions_file.is_file():
+        conventions = set(json.loads(conventions_file.read_text())["conventions"])
+        print(split_tables(data, conventions))
     print(f"Cost: ${data['costUsd']:.2f} | Duration: {data['durationSeconds'] / 60:.0f} min | "
           f"Claude Code {data['claudeVersion']} | Started {data['startedAt'][:10]}")
     return 0

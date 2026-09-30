@@ -31,3 +31,7 @@
 
 | Milestone | Date | Owner |
 |---|---|---|
+
+## Open questions
+
+- <question> (owner)

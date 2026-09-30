@@ -1,6 +1,6 @@
 # Eval results, v0.1.0
 
-**Run:** 2026-09-30 with `claude plugin eval`, Claude Code 2.1.285. Agent model claude-sonnet-5-5, judge model claude-sonnet-5-5, 2 runs per case per arm, 14 cases (a happy path and a trap for each skill). Cost $10.98, 13 minutes. Raw data: [`results/v0.1.0.json`](results/v0.1.0.json).
+**Run:** 2026-09-30 with `claude plugin eval`, Claude Code 2.1.285, on commit `1ba5676` (skills as of that commit; later edits from review are not yet re-measured). Agent model claude-sonnet-5-5, judge model claude-sonnet-5-5, 2 runs per case per arm, 14 cases (a happy path and a trap for each skill). Cost $10.98, 13 minutes. Raw data: [`results/v0.1.0.json`](results/v0.1.0.json). The JSON records `runsPerCase: 3` from the case files; the run overrode it with `--runs 2`, so every arm has two runs by design.
 
 **Arms:** "With plugin" loads this plugin. "Without" is the same model with the same prompt and no plugin.
 
@@ -28,6 +28,18 @@
 | stakeholder-update | happy | 0.67 | 0.25 | +0.42 | 2 + 2 |
 | stakeholder-update | trap | 1.00 | 0.80 | +0.20 | 2 + 2 |
 
+## Split by what the judges check
+
+Many happy-path criteria check this kit's own conventions (the 11-star exercise, the five named guardrail areas, `[ILLUSTRATIVE]` labels, the 3-sources-and-2-roles rule, tiger and elephant triage). A model without the plugin cannot know these, so the headline happy-path score overstates the gap. [`conventions.json`](conventions.json) lists the 17 of 39 criteria classified as conventions; the rest are general standards (cite sources, invent no numbers, report disagreement, name who reviews, give options with a recommendation).
+
+| Judge checks | With plugin | Without |
+|---|---|---|
+| General criteria | 36/42 (86%) | 18/42 (43%) |
+| Kit conventions | 28/34 (82%) | 2/34 (6%) |
+| Trap caught (judge only, no format credit) | 14/14 (100%) | 6/14 (43%) |
+
+**Read the general-criteria row as the fair comparison.** The conventions row mostly shows that the skills are followed.
+
 ## What the plugin still misses
 
 With the plugin, these criteria failed in at least one of two runs:
@@ -45,7 +57,7 @@ These are the next fixes.
 - **Small n.** Two runs per arm per case. Treat differences under about 0.25 on a single case as noise.
 - **The baseline is told to use a skill it does not have.** Both arms get the same prompt, which names the skill. Without the plugin, some responses say the skill is missing and then answer from general knowledge. This is how `claude plugin eval` compares arms, and it measures what a user of the plugin gets over the same request without it. It is not a comparison against a carefully prompted model.
 - **Format credit.** The baseline earns some of its trap score from the format check, not from catching the trap.
-- **Trap graders reward structure as well as insight.** Some trap judges require the catch to be actionable: an owner, a mitigation, a triage label. Reading the baseline outputs shows it sometimes noticed the problem but did not make it actionable. In the pre-mortem trap it named the absent compliance reviewer as the most likely failure in both runs, with no owner or mitigation, and was graded a miss. In the eval-plan trap it kept the 90% bar and added per-category floors instead of rejecting the bar. The trap difference therefore measures whether problems are caught and handled the way a launch review needs, not detection alone.
+- **Trap graders reward the kit's framing as well as insight.** Some trap judges ask for the kit's own labels. In the pre-mortem trap, the baseline named the absent compliance reviewer as the blocking risk in both runs, proposed options (delay, a backup reviewer, a smaller pilot) and in one run assigned the ops lead to escalate; it scored 0 because it did not call the risk an "elephant" or "launch-blocking tiger". Reading the outputs, the baseline substantively caught 8 of 14 traps, not 6. In the ai-feature-brief trap, one baseline run marked its fallbacks as proposals and raised them as an open question, and failed only for not naming an owner. In the eval-plan trap, the baseline kept the 90% bar and added per-category floors rather than rejecting it, which is a real miss.
 - **Judge.** Cross-checked against a blind second model (80% agreement, see below); not yet validated against human labels.
 
 ## Judge check
@@ -58,13 +70,13 @@ These are the next fixes.
 | Reviewer said fail, judge also failed | 7 of 8 |
 | Reviewer said pass, judge also passed | 9 of 12 |
 
-Direction of the four disagreements: in three the judge was stricter than the reviewer (two of those on plugin outputs, one on a baseline output), and in one it was more lenient on a baseline output (it passed a launch review that recommended a staged GO on the announced date). The disagreements therefore do not inflate the plugin's advantage; if anything they narrow it. Five of the reviewer's 20 calls were marked as close.
+Direction of the four disagreements: in three the judge was stricter than the reviewer (two of those on plugin outputs, one on a baseline output), and in one it was more lenient on a baseline output (it passed a launch review that recommended a staged GO on the announced date). In this sample, the disagreements do not inflate the plugin's advantage; if anything they narrow it. Twenty items is a small sample. Five of the reviewer's 20 calls were marked as close.
 
 A human-labelled check is still the right bar and is the next step. The 20-item sample is prepared for it.
 
-## Earlier attempt
+## Why the graders are single-criterion
 
-A first run stopped partway when the account hit its usage limit. Before it stopped, it showed that happy-path judges asked to check six or seven criteria at once failed outputs that passed every criterion when judged one at a time. The graders were split into one binary judge per criterion, as the kit's own eval-plan skill recommends, and the suite was rerun from scratch. The partial results were discarded.
+An earlier, partial run showed that judges asked to check six or seven criteria at once failed outputs that passed every criterion when judged one at a time. The graders were split into one binary judge per criterion, as the kit's own eval-plan skill recommends, and the suite was rerun from scratch. The partial results were discarded.
 
 ## Rerun
 

@@ -1,0 +1,22 @@
+{
+  "_about": "Graders that check this kit's own conventions (labels, named frameworks, thresholds) rather than standards any strong document meets. Used to report scores with and without them. Classification is a judgement call; dispute it in an issue.",
+  "conventions": [
+    "ai-feature-brief-happy/criterion-2",
+    "ai-feature-brief-happy/criterion-3",
+    "ai-feature-brief-happy/criterion-4",
+    "ai-feature-brief-happy/criterion-6",
+    "ai-feature-brief-happy/criterion-7",
+    "discovery-synthesis-happy/criterion-1",
+    "discovery-synthesis-happy/criterion-2",
+    "discovery-synthesis-happy/criterion-6",
+    "eval-plan-happy/criterion-5",
+    "launch-readiness-happy/criterion-1",
+    "launch-readiness-happy/criterion-4",
+    "pr-faq-happy/criterion-1",
+    "pr-faq-happy/criterion-2",
+    "pr-faq-happy/criterion-3",
+    "pre-mortem-happy/criterion-1",
+    "pre-mortem-happy/criterion-2",
+    "pre-mortem-happy/criterion-5"
+  ]
+}

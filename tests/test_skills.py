@@ -51,3 +51,30 @@ def test_expected_eval_cases_present():
     expected = sorted(f"{s}-{k}" for s in cs.EXPECTED_SKILLS for k in ("happy", "trap"))
     assert cases == expected
     assert cs.check_evals(ROOT, cs.EXPECTED_SKILLS) == []
+
+
+def read(name, file="SKILL.md"):
+    return (SKILLS / name / file).read_text(encoding="utf-8")
+
+
+def test_premortem_elephants_have_mitigation_and_signal():
+    table = read("pre-mortem", "template.md").split("## Elephants", 1)[1].split("##", 1)[0]
+    assert "Mitigation" in table and "Signal" in table
+
+
+def test_data_policy_blocks_when_customer_data_leaves_the_firm():
+    assert "B when customer data leaves the firm" in read("launch-readiness")
+    assert "Yes if customer data leaves the firm" in read("launch-readiness", "template.md")
+
+
+def test_exec_update_has_a_word_cap():
+    assert "400 words" in read("stakeholder-update")
+
+
+@pytest.mark.parametrize("name", ["launch-readiness", "stakeholder-update"])
+def test_templates_have_open_questions(name):
+    assert "## Open questions" in read(name, "template.md")
+
+
+def test_prfaq_template_asks_how_to_get_help():
+    assert "How do I get help?" in read("pr-faq", "template.md")

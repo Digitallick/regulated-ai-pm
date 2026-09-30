@@ -78,6 +78,6 @@ Use `template.md`. Required sections: Summary, Quality definition, Error analysi
 
 ## Sources
 
-- Hamel Husain and Shreya Shankar, [LLM evals: everything you need to know](https://hamel.dev/blog/posts/evals-faq/), on error analysis first and binary judges
+- Hamel Husain and Shreya Shankar, [AI evals: everything you need to know](https://hamel.dev/blog/posts/evals-faq/), on error analysis first and binary judges
 - Anthropic, [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
 - NIST, [AI Risk Management Framework 1.0](https://www.nist.gov/itl/ai-risk-management-framework), Measure and Manage functions

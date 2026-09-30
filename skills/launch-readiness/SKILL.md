@@ -41,7 +41,7 @@ Anything the request already contains counts as given; do not ask for it again. 
    - Agent oversight: if the AI can take or trigger actions, every action has limits and approval, and actions are logged (B when actions exist)
    - Audit trail: prompts, outputs, edits and approvals retained as required (B in regulated settings)
    - Security review complete, including adversarial testing (B)
-   - Data and IP policy approved, including vendor terms
+   - Data and IP policy approved, including vendor terms (B when customer data leaves the firm)
    - Regulatory and compliance sign-off (confirm with counsel) (B in regulated settings)
    - Staged rollout plan with a contained first audience and a kill switch (B)
    - Monitoring and alerting live, with an on-call owner (B)

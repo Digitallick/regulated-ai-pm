@@ -22,6 +22,13 @@ Only the changes below were made. Nothing was trimmed or rewritten for tone. Une
 
 `01-discovery.md`, `02-pr-faq.md`, `03-brief.md` and `05-pre-mortem.md` are exactly as generated.
 
+## Known issues left as generated
+
+- `07-exec-update.md` is about 1,000 words, well over the one page the skill asks for. The evals flag the same gap (the one-page criterion failed in both runs), and the skill now sets a 400-word cap. The file is kept as generated rather than trimmed by hand.
+- `03-brief.md`, in Scope and non-goals: "Bulk drafts also avoid the FINRA 2210 retail-communication threshold" is ambiguous. It means that leaving bulk drafts out of scope keeps Beacon's output below that threshold.
+- The artifacts cite paths under `product/beacon/`, the working folder the skills write to. In this repo the same files live in `examples/beacon/`.
+- These artifacts were generated before the final review of the skills, so they reflect the earlier versions (for example, launch readiness then treated data and IP policy as non-blocking; `06-launch-readiness.md` points out that gap itself).
+
 ## What to look at
 
 - `06-launch-readiness.md` reaches NO-GO from evidence, and also catches a mismatch the inputs did not flag: the launch status implies account data reaches the model, while the brief scoped the pilot to meeting notes only.

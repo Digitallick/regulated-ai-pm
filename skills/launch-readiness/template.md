@@ -26,7 +26,7 @@
 | Agent oversight (if actions exist) | Yes if actions | | | |
 | Audit trail retained as required | Yes (regulated) | | | |
 | Security review incl. adversarial testing | Yes | | | |
-| Data and IP policy approved | No | | | |
+| Data and IP policy approved | Yes if customer data leaves the firm | | | |
 | Regulatory and compliance sign-off (confirm with counsel) | Yes (regulated) | | | |
 | Staged rollout with kill switch | Yes | | | |
 | Monitoring and on-call | Yes | | | |
@@ -37,6 +37,11 @@
 ## Conditions
 
 | Condition | Owner | Due |
+|---|---|---|
+
+## Open questions
+
+| Question | Owner | Due |
 |---|---|---|
 
 ## Decision record

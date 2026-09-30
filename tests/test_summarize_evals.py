@@ -24,3 +24,24 @@ def test_summary_rows_and_deltas():
 
 def test_errored_runs_are_excluded_from_scores():
     assert se.scores([run(1), run(0, "x")]) == [1]
+
+
+def g(name, passed, scored=True):
+    return {"name": name, "passed": passed, "scored": scored}
+
+
+SPLIT = {"cases": [
+    {"name": "x-happy", "arms": {
+        "with": [{"score": 1, "graders": [g("criterion-1", True), g("criterion-2", True), g("format", True)]}],
+        "without": [{"score": 0, "graders": [g("criterion-1", True), g("criterion-2", False), g("format", False)]}]}},
+    {"name": "x-trap", "arms": {
+        "with": [{"score": 1, "graders": [g("catch", True)]}],
+        "without": [{"score": 0, "graders": [g("catch", False)]}]}},
+]}
+
+
+def test_criterion_split_and_catch_rate():
+    out = se.split_tables(SPLIT, conventions={"x-happy/criterion-2"})
+    assert "| General criteria | 1/1 (100%) | 1/1 (100%) |" in out
+    assert "| Kit conventions | 1/1 (100%) | 0/1 (0%) |" in out
+    assert "| Trap caught (judge only, no format credit) | 1/1 (100%) | 0/1 (0%) |" in out

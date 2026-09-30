@@ -27,8 +27,8 @@
 
 ## Elephants
 
-| Issue | Triage | Owner | What we will do |
-|---|---|---|---|
+| Issue | Triage | Owner | Mitigation | Signal |
+|---|---|---|---|---|
 
 ## Signals to watch
 

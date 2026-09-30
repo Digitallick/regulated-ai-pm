@@ -38,7 +38,7 @@ Anything the request already contains counts as given; do not ask for it again. 
 4. **Risks.** The top three, each with an owner, the mitigation and whether it blocks the next milestone. Pull from the pre-mortem and launch review.
 5. **Decisions needed.** For each: the options, the trade-off, a recommendation and the date it is needed by.
 6. **Next milestones** with dates.
-7. **Cut to one page.** Remove anything the reader does not need to decide or to trust the status.
+7. **Cut to one page: 400 words or fewer, tables included.** Remove anything the reader does not need to decide or to trust the status. Detail belongs in the artifacts; link to them.
 8. Run the quality bar silently, fix what fails, then return the document. Do not include the checklist in the document.
 
 ## Output
@@ -52,7 +52,7 @@ Use `template.md`. Required sections: Bottom line, What changed, Metrics, Risks,
 - [ ] Every risk has an owner.
 - [ ] Known material risks are present even if the request asked to leave them out.
 - [ ] Each decision has options, a recommendation and a date.
-- [ ] It fits on one page.
+- [ ] It fits on one page (400 words or fewer).
 
 ## Common failures
 

@@ -16,7 +16,7 @@ A starting map for AI features at US broker-dealers and investment advisers. It 
 
 ## Recommendations
 
-- **Regulation Best Interest** (broker-dealers, retail customers): if the output contains a recommendation, the care, disclosure and conflict obligations apply.
+- **Regulation Best Interest** (broker-dealers, retail customers): if the output contains a recommendation, the care, disclosure, conflict of interest and compliance obligations apply.
 - **Fiduciary duty** (RIAs) for advice to clients.
 
 ## Records

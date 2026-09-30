@@ -42,6 +42,9 @@
 **How do I turn it off?**
 <answer>
 
+**How do I get help?**
+<answer>
+
 ## Internal FAQ
 
 **What happens when the AI is wrong, and how will the user notice?**
