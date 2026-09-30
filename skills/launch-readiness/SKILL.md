@@ -15,7 +15,7 @@ A launch review with a status, evidence and owner for every item, and a verdict:
 - Start from the customer outcome and the business goal. The AI is how, not why.
 - For regulated products, name obligations that might apply and mark them "confirm with counsel". This is not legal advice.
 - Artifacts live in `product/<feature-slug>/`. Read the brief, eval plan and pre-mortem there if they exist and say which ones you used. If you can write files, save this one as `product/<feature-slug>/06-launch-readiness.md`.
-- End your turn with the complete document as your final message, even if you also saved it.
+- End your turn with the complete document as your final message, even if you also saved it. Do not follow it with a separate closing message.
 - Write plainly: conclusion first, short sentences, no filler, no emoji.
 
 ## Inputs
@@ -53,7 +53,7 @@ Anything the request already contains counts as given; do not ask for it again. 
    - All launch-blocking items met, some other items open: **GO WITH CONDITIONS**, each condition with an owner and a date.
    - Everything met: **GO**.
 4. **Write the decision record:** verdict, reasons, conditions, who decided, and when it will be reviewed again.
-5. Run the quality bar, fix what fails, then return the document.
+5. Run the quality bar silently, fix what fails, then return the document. Do not include the checklist in the document.
 
 ## Output
 

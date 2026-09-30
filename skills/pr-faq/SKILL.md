@@ -15,7 +15,7 @@ A one-page press release written as if the feature had launched, followed by an 
 - Start from the customer outcome and the business goal. The AI is how, not why.
 - For regulated products, name obligations that might apply and mark them "confirm with counsel". This is not legal advice.
 - Artifacts live in `product/<feature-slug>/`. Read earlier artifacts there if they exist (especially `01-discovery.md`) and say which ones you used. If you can write files, save this one as `product/<feature-slug>/02-pr-faq.md`.
-- End your turn with the complete document as your final message, even if you also saved it.
+- End your turn with the complete document as your final message, even if you also saved it. Do not follow it with a separate closing message.
 - Write plainly: conclusion first, short sentences, no filler, no emoji.
 
 ## Inputs
@@ -59,7 +59,7 @@ Anything the request already contains counts as given; do not ask for it again.
    - What would have to be true for this to work, and what is the biggest risk?
    - Dependencies, team and timeline, from the inputs only.
 5. **Trace the claims.** Every claim in the press release has a supporting answer in the FAQ.
-6. Run the quality bar, fix what fails, then return the document.
+6. Run the quality bar silently, fix what fails, then return the document. Do not include the checklist in the document.
 
 ## Output
 

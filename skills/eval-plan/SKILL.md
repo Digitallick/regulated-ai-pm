@@ -15,7 +15,7 @@ A plan for how the team will know the feature works, keep working and fail safel
 - Start from the customer outcome and the business goal. The AI is how, not why.
 - For regulated products, name obligations that might apply and mark them "confirm with counsel". This is not legal advice.
 - Artifacts live in `product/<feature-slug>/`. Read `03-brief.md` (and earlier files) there if they exist and say which ones you used. If you can write files, save this one as `product/<feature-slug>/04-eval-plan.md`.
-- End your turn with the complete document as your final message, even if you also saved it.
+- End your turn with the complete document as your final message, even if you also saved it. Do not follow it with a separate closing message.
 - Write plainly: conclusion first, short sentences, no filler, no emoji.
 
 ## Inputs
@@ -51,7 +51,7 @@ Anything the request already contains counts as given; do not ask for it again.
 9. **Cost and latency budgets** per call, and what happens when they are exceeded.
 10. **Release gates.** Offline gate (golden set results against thresholds), a shadow or pilot stage, a canary with a rollback trigger, and who signs off.
 11. **Tooling hand-off.** Where citation grounding, personal data or required disclosures apply, include an `attestor.yaml` snippet (`references/attestor-export.md`) so the deterministic checks run in CI and in production.
-12. Run the quality bar, fix what fails, then return the document.
+12. Run the quality bar silently, fix what fails, then return the document. Do not include the checklist in the document.
 
 ## Output
 

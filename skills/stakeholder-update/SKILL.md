@@ -15,7 +15,7 @@ A one-page update a busy executive can act on: the status and the one decision n
 - Start from the customer outcome and the business goal. The AI is how, not why.
 - For regulated products, name obligations that might apply and mark them "confirm with counsel". This is not legal advice.
 - Artifacts live in `product/<feature-slug>/`. Read every artifact there and say which ones you used. If you can write files, save this one as `product/<feature-slug>/07-exec-update.md`.
-- End your turn with the complete document as your final message, even if you also saved it.
+- End your turn with the complete document as your final message, even if you also saved it. Do not follow it with a separate closing message.
 - Write plainly: conclusion first, short sentences, no filler, no emoji.
 
 ## Inputs
@@ -39,7 +39,7 @@ Anything the request already contains counts as given; do not ask for it again. 
 5. **Decisions needed.** For each: the options, the trade-off, a recommendation and the date it is needed by.
 6. **Next milestones** with dates.
 7. **Cut to one page.** Remove anything the reader does not need to decide or to trust the status.
-8. Run the quality bar, fix what fails, then return the document.
+8. Run the quality bar silently, fix what fails, then return the document. Do not include the checklist in the document.
 
 ## Output
 

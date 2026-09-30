@@ -44,3 +44,10 @@ def test_quote_slots_are_labelled(name):
     for line in template.splitlines():
         if re.search(r'"<[^>]*quote[^>]*>"', line, re.IGNORECASE):
             assert "[ILLUSTRATIVE]" in line or "verbatim" in line.lower(), line
+
+
+def test_expected_eval_cases_present():
+    cases = sorted(p.name for p in (ROOT / "evals").iterdir() if p.is_dir() and p.name != "results")
+    expected = sorted(f"{s}-{k}" for s in cs.EXPECTED_SKILLS for k in ("happy", "trap"))
+    assert cases == expected
+    assert cs.check_evals(ROOT, cs.EXPECTED_SKILLS) == []

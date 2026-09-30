@@ -15,7 +15,7 @@ The brief a team builds from: what the feature is for, how people will use it, h
 - Start from the customer outcome and the business goal. The AI is how, not why.
 - For regulated products, name obligations that might apply and mark them "confirm with counsel". This is not legal advice.
 - Artifacts live in `product/<feature-slug>/`. Read `01-discovery.md` and `02-pr-faq.md` there if they exist and say which ones you used. If you can write files, save this one as `product/<feature-slug>/03-brief.md`.
-- End your turn with the complete document as your final message, even if you also saved it.
+- End your turn with the complete document as your final message, even if you also saved it. Do not follow it with a separate closing message.
 - Write plainly: conclusion first, short sentences, no filler, no emoji.
 
 ## Inputs
@@ -45,7 +45,7 @@ Anything the request already contains counts as given; do not ask for it again. 
 11. **Success metrics.** Customer outcome metrics, business metrics, model quality with launch and target thresholds (detailed in the eval plan), and guardrail metrics that must not get worse.
 12. **Rollout and experiment design.** A hypothesis, a contained first audience, success and stop criteria, and the stages to general availability.
 13. **Open questions and decisions.** Each with an owner and a date.
-14. Run the quality bar, fix what fails, then return the document.
+14. Run the quality bar silently, fix what fails, then return the document. Do not include the checklist in the document.
 
 ## Output
 

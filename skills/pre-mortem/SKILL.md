@@ -15,7 +15,7 @@ A list of the ways the launch could fail, sorted by how real and how serious eac
 - Start from the customer outcome and the business goal. The AI is how, not why.
 - For regulated products, name obligations that might apply and mark them "confirm with counsel". This is not legal advice.
 - Artifacts live in `product/<feature-slug>/`. Read the brief and eval plan there if they exist and say which ones you used. If you can write files, save this one as `product/<feature-slug>/05-pre-mortem.md`.
-- End your turn with the complete document as your final message, even if you also saved it.
+- End your turn with the complete document as your final message, even if you also saved it. Do not follow it with a separate closing message.
 - Write plainly: conclusion first, short sentences, no filler, no emoji.
 
 ## Inputs
@@ -40,7 +40,7 @@ Anything the request already contains counts as given; do not ask for it again. 
    - **Elephants:** issues everyone knows about but nobody is raising. Name them plainly.
 4. **Triage each tiger and elephant.** Launch-blocking (must be fixed before launch), fast-follow (fix soon after, with a date), or track (watch a signal). Give each an owner, a mitigation and the signal that would show it happening.
 5. **Summarise** the launch-blocking items at the top.
-6. Run the quality bar, fix what fails, then return the document.
+6. Run the quality bar silently, fix what fails, then return the document. Do not include the checklist in the document.
 
 ## Output
 

@@ -15,7 +15,7 @@ A synthesis that says what customers are trying to get done, where they struggle
 - Start from the customer outcome and the business goal. The AI is how, not why.
 - For regulated products, name obligations that might apply and mark them "confirm with counsel". This is not legal advice.
 - Artifacts live in `product/<feature-slug>/`. Read earlier artifacts there if they exist and say which ones you used. If you can write files, save this one as `product/<feature-slug>/01-discovery.md`.
-- End your turn with the complete document as your final message, even if you also saved it.
+- End your turn with the complete document as your final message, even if you also saved it. Do not follow it with a separate closing message.
 - Write plainly: conclusion first, short sentences, no filler, no emoji.
 
 ## Inputs
@@ -45,7 +45,7 @@ Anything the request already contains counts as given; do not ask for it again. 
 6. **Build the opportunity solution tree.** Root: the measurable outcome. Branches: opportunities (needs as problems). Leaves: 2 or 3 candidate solutions for the top opportunities. For each solution, name its riskiest assumption by type (desirability, usability, feasibility, viability, and compliance for regulated products) and the cheapest test that would check it.
 7. **Prioritise opportunities** on evidence strength, reach and frequency, severity, and fit with the outcome. Show the reasoning, not just a score.
 8. **Recommend the next research:** who to talk to and what to ask to close the biggest gaps.
-9. Run the quality bar, fix what fails, then return the document.
+9. Run the quality bar silently, fix what fails, then return the document. Do not include the checklist in the document.
 
 ## Output
 
