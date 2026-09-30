@@ -72,5 +72,5 @@ Use `template.md`. Required sections: Summary, Sources, Needs, Contradictions an
 ## Sources
 
 - Teresa Torres, *Continuous Discovery Habits* (2021), and her writing on opportunity solution trees: [producttalk.org](https://www.producttalk.org/opportunity-solution-trees/)
-- Alan Klement, job stories: [Replacing the user story with the job story](https://jtbd.info/replacing-the-user-story-with-the-job-story-af7cdee10c27)
+- Alan Klement, job stories: [Designing features using job stories](https://www.intercom.com/blog/using-job-stories-design-features-ui-ux/) (Intercom blog)
 - Rob Fitzpatrick, *The Mom Test* (2013), on asking about past behaviour: [momtestbook.com](https://www.momtestbook.com/)

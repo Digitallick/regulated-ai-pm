@@ -1,0 +1,106 @@
+# regulated-ai-pm
+
+Product management skills for shipping AI features in regulated products, as a Claude Code plugin. Seven skills take a feature from customer interviews to a launch decision, each grounded in a published method and each tested with its own evals.
+
+[![CI](https://github.com/Digitallick/regulated-ai-pm/actions/workflows/ci.yml/badge.svg)](https://github.com/Digitallick/regulated-ai-pm/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-blueviolet)
+
+## Why
+
+In a regulated product, the hard questions about an AI feature are rarely about the model. They are about evidence (is the need real?), oversight (who checks the output, and when?), failure (what does the user see when it is wrong?) and records (can we show a supervisor what happened?). Most PM templates leave those sections out. These skills make them the core of the work.
+
+## The lifecycle
+
+```mermaid
+flowchart LR
+  A[Interview notes] --> B[discovery-synthesis]
+  B --> C[pr-faq]
+  C --> D[ai-feature-brief]
+  D --> E[eval-plan]
+  E --> F[pre-mortem]
+  F --> G[launch-readiness]
+  G --> H[stakeholder-update]
+```
+
+Each skill writes one artifact to `product/<feature>/` and reads the ones before it.
+
+| Skill | Produces | Grounded in |
+|---|---|---|
+| `discovery-synthesis` | Job stories, pains, evidence strength, opportunity solution tree | Teresa Torres (opportunity solution trees), Alan Klement (job stories), Rob Fitzpatrick (The Mom Test) |
+| `pr-faq` | Press release and FAQ written before building, with an outcome gate | Amazon Working Backwards (Bryar and Carr) |
+| `ai-feature-brief` | The brief: 11-star exercise, interaction design, failure modes, guardrails, cost, rollout | Microsoft HAX guidelines, Google PAIR Guidebook, NIST AI RMF, Airbnb's 11-star exercise |
+| `eval-plan` | Error analysis, harm-weighted thresholds, golden set, graders, judge alignment, release gates | Hamel Husain and Shreya Shankar on evals, Anthropic's evaluation guide |
+| `pre-mortem` | Failure stories sorted into tigers, paper tigers and elephants, with triage | Gary Klein (HBR 2007), Shreyas Doshi |
+| `launch-readiness` | Go / no-go review with evidence for every item | Google SRE launch practice, NIST AI RMF |
+| `stakeholder-update` | One-page executive update, bottom line first | BLUF, Amazon narrative memos |
+
+## Principles built into every skill
+
+- **No invented evidence.** Quotes, numbers and counts come from your inputs. Anything else is marked as an assumption. Illustrative quotes are labelled.
+- **Outcome before AI.** An AI feature has to move a named business goal and beat its cost and the other bets competing for the same team. If the goal is missing, the skill stops and asks.
+- **Harm sets the bar.** Quality thresholds depend on what an error costs. A feature that can mislead a retail investor does not ship on an average accuracy number.
+- **Guardrails are mechanisms with owners:** security, intellectual property, data policy, regulatory compliance and trust.
+- **Humans where the stakes are high,** with a named role, a trigger and a time budget, including when an AI can take actions.
+- **Plain writing.** Conclusion first, one page where it matters.
+
+## Install
+
+In Claude Code:
+
+```
+/plugin marketplace add Digitallick/regulated-ai-pm
+/plugin install regulated-ai-pm@regulated-ai-pm
+```
+
+Then ask for what you need, for example:
+
+```
+Use the pr-faq skill for an assistant that drafts client follow-up emails.
+Discovery is in product/beacon/01-discovery.md.
+```
+
+## Worked example
+
+`examples/beacon/00-inputs/` holds the raw inputs for a fictional feature, Beacon: an assistant in a broker-dealer's CRM that drafts client follow-up emails for advisors. The full chain of seven artifacts is being added.
+
+## Evals
+
+Each skill has two eval cases in `evals/`, run with `claude plugin eval`:
+
+- **Happy path:** realistic inputs; graded on the skill's quality bar.
+- **Trap:** a planted problem the skill must catch, such as a "validated" pattern that rests on two leading interviews, a request to launch on a single 90% accuracy target, a launch with an untested rollback, or a request to leave a known risk out of an executive update.
+
+Scoring puts most of the weight on judgement (did it catch the trap, did it avoid inventing evidence) and little on format. Every run compares the skills against the same model with no plugin.
+
+```bash
+claude plugin eval . --runs 3 --judge-model sonnet --max-cost-usd 15
+```
+
+## Development
+
+```bash
+python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
+.venv/bin/pytest -q
+.venv/bin/python scripts/check_skills.py            # structure, links, style
+.venv/bin/python scripts/check_skills.py --external # also check external links
+claude plugin validate --strict .
+```
+
+## Limitations
+
+- The regulatory material covers US wealth management only and is a starting map, not legal advice. Confirm with counsel.
+- The skills structure judgement; they do not replace it. Their output is a draft for a team to challenge.
+- Model-graded evals are noisy. Results are reported with the number of runs, and the judge is checked against human labels before results are published.
+
+## Acknowledgements
+
+Methods: Teresa Torres, Alan Klement, Rob Fitzpatrick, Colin Bryar and Bill Carr, Microsoft Research (HAX), Google PAIR, NIST, Hamel Husain and Shreya Shankar, Anthropic, Gary Klein, Shreyas Doshi, Google SRE. Links are in each skill's Sources section.
+
+The structure of this repo learned from open-source skill collections: [phuryn/pm-skills](https://github.com/phuryn/pm-skills), [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins), [deanpeters/Product-Manager-Skills](https://github.com/deanpeters/Product-Manager-Skills), [hamelsmu/evals-skills](https://github.com/hamelsmu/evals-skills) and [RefoundAI/lenny-skills](https://github.com/RefoundAI/lenny-skills). No content was copied from them.
+
+Related: [attestor](https://github.com/Digitallick/attestor) runs the deterministic compliance checks that the eval plan can export.
+
+## License
+
+MIT
