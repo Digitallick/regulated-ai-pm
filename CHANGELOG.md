@@ -21,8 +21,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - `examples/beacon/07-exec-update.md` rewritten by hand under the 400-word cap.
 - `examples/beacon/06-launch-readiness.md` treats data and IP policy as blocking when customer data would leave the firm. The unmet blocking count is seven.
 - Plugin version is 0.1.1, so `claude plugin update` can see the change.
-- CI installs Claude Code 2.1.337, the npm `latest` release on 2026-12-07 (was 2.1.285).
-- `evals/RESULTS.md` marks the changed cases pending rerun at 3 trials and records the command. The paid eval was not run.
+- CI installs Claude Code 2.1.332, the npm `stable` release on 2026-12-07 (was 2.1.285). `latest` that day was 2.1.337.
+- `evals/RESULTS.md` marks the paid 3-trial rerun as needing explicit confirmation, records a lower-cost variant, and lists the zero-cost checks that were run. The paid eval was not run.
 
 ## [0.1.0] - 2026-09-29
 

@@ -10,12 +10,7 @@ The tables below are the v0.1.0 measurement only. They are not a score for this 
 - Nine regression cases, one per miss in "What the plugin still misses" below: `discovery-synthesis-jobs`, `discovery-synthesis-evidence`, `stakeholder-update-length`, `stakeholder-update-bluf`, `stakeholder-update-metrics`, `pre-mortem-tiger`, `pre-mortem-order`, `eval-plan-gates`, `launch-readiness-conditions`.
 - Three should-not-invoke cases: `pr-faq-negative` (an earnings release), `stakeholder-update-negative` (an office-move note), `eval-plan-negative` (a login-page QA plan).
 
-Do not replace the tables below until a human has run this and committed the new JSON. The command makes paid model calls. It was not run for v0.1.1.
-
-```bash
-claude plugin eval . --tag v0.1.1 --runs 3 --model sonnet --judge-model sonnet --max-cost-usd 60 --no-publish --json evals/results/v0.1.1.json
-python scripts/summarize_evals.py evals/results/v0.1.1.json
-```
+The 3-trial command in [Zero-cost eval options](#zero-cost-eval-options) **needs Sha's explicit confirmation**. It makes paid model calls. It was not run for v0.1.1. Do not replace the tables below until that confirmation, the run, and a committed JSON.
 
 **Arms:** "With plugin" loads this plugin. "Without" is the same model with the same prompt and no plugin.
 
@@ -93,13 +88,40 @@ A human-labelled check is still the right bar and is the next step. The 20-item 
 
 An earlier, partial run showed that judges asked to check six or seven criteria at once failed outputs that passed every criterion when judged one at a time. The graders were split into one binary judge per criterion, as the kit's own eval-plan skill recommends, and the suite was rerun from scratch. The partial results were discarded.
 
-## Rerun
+## Zero-cost eval options
 
-The v0.1.0 command was `claude plugin eval . --runs 2`. The cases changed in v0.1.1 are pending rerun at 3 trials. From the plugin root:
+Checked on 2026-12-07 with Claude Code 2.1.332 installed locally for the validator only. No `claude plugin eval` run, and no model API.
+
+| Check | Result | Proves | Does not prove |
+|---|---|---|---|
+| `python3 -m pytest -q` | 62 passed in 0.08s | The linter, the summarizer, and the case-layout tests still hold | How a model follows a skill |
+| `python3 scripts/check_skills.py` | 0 problems | Skill structure, links, style, and that every eval case has a natural prompt, read-only tools, a known grader type, and a skill-name match | Behavior, or that a regex matches a real answer |
+| `claude plugin validate --strict` on `.`, `.claude-plugin/plugin.json`, and `skills`, with Claude Code 2.1.332 | Passed. One warning, `ICON_MISSING`, which `--strict` did not fail | The plugin manifest and skills load on the pinned CLI | Eval scores. The directory also runs a safety scan this command does not |
+| Local read of all 26 case files | 26 cases, all tagged `v0.1.1`, 26 regex graders compiled, 26 skill graders with `input_match`, 22 `conventions.json` entries and every path exists | The new files are well formed and the patterns are valid regular expressions | That the agent invokes the right skill, or that a judge would pass the rubric |
+| `python3 scripts/summarize_evals.py evals/results/v0.1.0.json` | Reproduced the v0.1.0 headline (traps 1.00 vs 0.40, happy path 0.86 vs 0.22) | The summarizer still reads the saved JSON | Anything about the rewritten prompts. That JSON is the old run |
+
+`claude plugin eval --help` on 2.1.332 has no dry-run and no offline or local-model flag. The default `--judge-model` is haiku, which is still a paid model. Regex and `tool_used` graders cost nothing once a transcript exists, but producing the transcript is the agent run. `--max-cost-usd` can skip `llm` graders on a run that has already started. It does not make the agent run free. This environment has no local model server and no API key, so a free-model run was not available. `claude plugin eval` was not started.
+
+### Paid rerun, needs Sha's explicit confirmation
+
+v0.1.0 cost $10.98 for 14 cases, 2 trials, 2 arms (56 runs, about $0.196 a run). The with-plugin arm alone averaged about $0.25 a run. Scaling by that total:
+
+- **3 trials, both arms, all 26 tagged cases** (the confirmation run): 156 runs, about **$31** (156/56 × $10.98). If the 12 new cases cost like the old happy paths rather than the average, the bill is higher, up toward about $39. The ceiling below is $60, not a quote.
 
 ```bash
 claude plugin eval . --tag v0.1.1 --runs 3 --model sonnet --judge-model sonnet --max-cost-usd 60 --no-publish --json evals/results/v0.1.1.json
 python scripts/summarize_evals.py evals/results/v0.1.1.json
 ```
 
-If the shell is not a terminal, add `--trust-plugin` so the run is not refused at the trust prompt. `--max-cost-usd 60` is a ceiling, not a quote. The v0.1.0 run of 14 cases at 2 trials cost $10.98. Raise the ceiling if the command exits with a partial result.
+- **Lowest-cost paid variant:** 1 trial, with-plugin arm only, all 26 cases. About **$6.50** (26 × the $0.25 with-plugin average). A high case, pricing the nine new documents like the old happy paths, is about $7.50. Ceiling $15. This is one draw per case and has no baseline, so a gap under about 0.25 is still noise. It does not replace the 3-trial run.
+
+```bash
+claude plugin eval . --tag v0.1.1 --runs 1 --ablation none --model sonnet --judge-model sonnet --max-cost-usd 15 --no-publish --json evals/results/v0.1.1-smoke.json
+python scripts/summarize_evals.py evals/results/v0.1.1-smoke.json
+```
+
+Add `--trust-plugin` if the shell is not a terminal. `--judge-model haiku` is the 2.1.332 default and would discount only the judge calls. The $10.98 figure is not split into agent and judge, so the estimates above keep the sonnet judge and do not claim a haiku discount.
+
+## Rerun
+
+The v0.1.0 command was `claude plugin eval . --runs 2`. The v0.1.1 cases are pending rerun at 3 trials, and that rerun **needs Sha's explicit confirmation**. The command and the lower-cost variant are in [Zero-cost eval options](#zero-cost-eval-options).
