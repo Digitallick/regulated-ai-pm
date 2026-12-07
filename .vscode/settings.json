@@ -1,4 +1,4 @@
 {
   "fullyCompletely.autoLaunch": false,
-  "fullyCompletely.testCommand": ""
+  "fullyCompletely.testCommand": ".venv/bin/python -m pytest -q"
 }
