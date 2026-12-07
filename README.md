@@ -1,5 +1,7 @@
 # regulated-ai-pm
 
+> Status: this repo is stable and no longer receives new features. Active development continues in a private successor project.
+
 Product management skills for shipping AI features in regulated products, as a Claude Code plugin. Seven skills take a feature from customer interviews to a launch decision, each grounded in a published method and each tested with its own evals.
 
 [![CI](https://github.com/Digitallick/regulated-ai-pm/actions/workflows/ci.yml/badge.svg)](https://github.com/Digitallick/regulated-ai-pm/actions/workflows/ci.yml)
