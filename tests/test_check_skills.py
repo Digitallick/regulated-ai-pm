@@ -108,6 +108,20 @@ def test_eval_tools_must_be_read_only(tmp_path):
     assert any("allowed_tools" in e for e in cs.check_evals(tmp_path, ["demo"]))
 
 
+def test_prompt_must_not_name_a_skill(tmp_path):
+    write_case(tmp_path, "demo-happy")
+    write_case(tmp_path, "demo-trap")
+    prompt = tmp_path / "evals" / "demo-happy" / "prompt.md"
+    prompt.write_text(prompt.read_text().replace("Do it.", "Use the demo skill. Do it."))
+    assert any("must not name a skill" in e for e in cs.check_evals(tmp_path, ["demo"]))
+
+
+def test_skill_grader_needs_input_match(tmp_path):
+    write_case(tmp_path, "demo-happy", grader="type: tool_used\ntool: Skill\nweight: 1")
+    write_case(tmp_path, "demo-trap")
+    assert any("input_match" in e for e in cs.check_evals(tmp_path, ["demo"]))
+
+
 def test_main_reports_missing_skills(tmp_path, capsys):
     make_skill(tmp_path)
     assert cs.main([], root=tmp_path) == 1

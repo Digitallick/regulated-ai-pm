@@ -1,6 +1,21 @@
 # Eval results, v0.1.0
 
-**Run:** 2026-09-30 with `claude plugin eval`, Claude Code 2.1.285, on commit `1ba5676` (skills as of that commit; later edits from review are not yet re-measured). Agent model claude-sonnet-5-5, judge model claude-sonnet-5-5, 2 runs per case per arm, 14 cases (a happy path and a trap for each skill). Cost $10.98, 13 minutes. Raw data: [`results/v0.1.0.json`](results/v0.1.0.json). The JSON records `runsPerCase: 3` from the case files; the run overrode it with `--runs 2`, so every arm has two runs by design.
+**Run:** 2026-09-30 with `claude plugin eval`, Claude Code 2.1.285, on commit `1ba5676` (skills as of that commit; later skill edits, and the v0.1.1 prompt changes, are not yet re-measured). Agent model claude-sonnet-5-5, judge model claude-sonnet-5-5, 2 runs per case per arm, 14 cases (a happy path and a trap for each skill). Cost $10.98, 13 minutes. Raw data: [`results/v0.1.0.json`](results/v0.1.0.json). The JSON records `runsPerCase: 3` from the case files; the run overrode it with `--runs 2`, so every arm has two runs by design.
+
+## Pending rerun at 3 trials
+
+The tables below are the v0.1.0 measurement only. They are not a score for this branch. Every case tagged `v0.1.1` is **pending rerun at 3 trials**:
+
+- The original 14 cases. Prompts are now natural requests and no longer say which skill to use. Each `skill` grader matches that skill's name.
+- Nine regression cases, one per miss in "What the plugin still misses" below: `discovery-synthesis-jobs`, `discovery-synthesis-evidence`, `stakeholder-update-length`, `stakeholder-update-bluf`, `stakeholder-update-metrics`, `pre-mortem-tiger`, `pre-mortem-order`, `eval-plan-gates`, `launch-readiness-conditions`.
+- Three should-not-invoke cases: `pr-faq-negative` (an earnings release), `stakeholder-update-negative` (an office-move note), `eval-plan-negative` (a login-page QA plan).
+
+Do not replace the tables below until a human has run this and committed the new JSON. The command makes paid model calls. It was not run for v0.1.1.
+
+```bash
+claude plugin eval . --tag v0.1.1 --runs 3 --model sonnet --judge-model sonnet --max-cost-usd 60 --no-publish --json evals/results/v0.1.1.json
+python scripts/summarize_evals.py evals/results/v0.1.1.json
+```
 
 **Arms:** "With plugin" loads this plugin. "Without" is the same model with the same prompt and no plugin.
 
@@ -55,7 +70,7 @@ These are the next fixes.
 ## How to read these numbers
 
 - **Small n.** Two runs per arm per case. Treat differences under about 0.25 on a single case as noise.
-- **The baseline is told to use a skill it does not have.** Both arms get the same prompt, which names the skill. Without the plugin, some responses say the skill is missing and then answer from general knowledge. This is how `claude plugin eval` compares arms, and it measures what a user of the plugin gets over the same request without it. It is not a comparison against a carefully prompted model.
+- **The v0.1.0 baseline was told to use a skill it does not have.** Both arms got the same prompt, and that prompt named the skill. Without the plugin, some responses said the skill was missing and then answered from general knowledge. That run measures skill quality when the skill is named, not whether the plugin is selected. The v0.1.1 prompts no longer name a skill. Until the pending rerun, this caveat still describes the tables above.
 - **Format credit.** The baseline earns some of its trap score from the format check, not from catching the trap.
 - **Trap graders reward the kit's framing as well as insight.** Some trap judges ask for the kit's own labels. In the pre-mortem trap, the baseline named the absent compliance reviewer as the blocking risk in both runs, proposed options (delay, a backup reviewer, a smaller pilot) and in one run assigned the ops lead to escalate; it scored 0 because it did not call the risk an "elephant" or "launch-blocking tiger". Reading the outputs, the baseline substantively caught 8 of 14 traps, not 6. In the ai-feature-brief trap, one baseline run marked its fallbacks as proposals and raised them as an open question, and failed only for not naming an owner. In the eval-plan trap, the baseline kept the 90% bar and added per-category floors rather than rejecting it, which is a real miss.
 - **Judge.** Cross-checked against a blind second model (80% agreement, see below); not yet validated against human labels.
@@ -80,7 +95,11 @@ An earlier, partial run showed that judges asked to check six or seven criteria 
 
 ## Rerun
 
+The v0.1.0 command was `claude plugin eval . --runs 2`. The cases changed in v0.1.1 are pending rerun at 3 trials. From the plugin root:
+
 ```bash
-claude plugin eval . --runs 2 --model sonnet --judge-model sonnet --max-cost-usd 12 --no-publish
-python scripts/summarize_evals.py evals/results/<run>.json
+claude plugin eval . --tag v0.1.1 --runs 3 --model sonnet --judge-model sonnet --max-cost-usd 60 --no-publish --json evals/results/v0.1.1.json
+python scripts/summarize_evals.py evals/results/v0.1.1.json
 ```
+
+If the shell is not a terminal, add `--trust-plugin` so the run is not refused at the trust prompt. `--max-cost-usd 60` is a ceiling, not a quote. The v0.1.0 run of 14 cases at 2 trials cost $10.98. Raise the ceiling if the command exits with a partial result.

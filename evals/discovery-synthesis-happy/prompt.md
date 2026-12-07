@@ -1,9 +1,10 @@
 ---
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
+tags: [v0.1.1]
 ---
 
-Use the discovery-synthesis skill. Reply with the finished synthesis. Do not write files.
+We just finished interviews with claims adjusters. What did the research actually say? Please synthesise the notes. The business outcome is to reduce the time from a site visit to a completed file note.
 
 Feature area: helping claims adjusters at a mid-size property insurer write the file note after a site visit. Business outcome: reduce the time from site visit to completed file note.
 

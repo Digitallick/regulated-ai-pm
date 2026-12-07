@@ -6,10 +6,11 @@
 
 **NO-GO**
 
-Six launch-blocking items are not met. The ones that decide it:
+Seven launch-blocking items are not met. The ones that decide it:
 - The eval gate failed on promissory or forward-looking language: 2 failures in 120, against a threshold of 0.
 - Only 2 of the 6 S4 failure categories have tested production mechanisms in evidence.
 - Nobody has decided whether prompts must be retained as records.
+- Data and IP policy is not approved, and it blocks this launch because customer data would leave the firm. The vendor contract still allows 30-day prompt retention. Legal requires zero retention before client data is sent.
 - Compliance sign-off is conditional.
 - Alerting and a named on-call owner are not in place.
 - Four of the five launch-blocking risks from the pre-mortem are still open. The biggest is that the launch status and the brief describe different products. The brief is one branch with notes only. The launch status is two branches with an account-id check, which implies account data reaches the model.
@@ -34,7 +35,7 @@ The 2026-11-03 start does not change this. The earliest re-review is 2026-10-30 
 | Agent oversight (if actions exist) | Yes if actions | N/A | No agent actions: Beacon drafts only, and sending is a separate advisor action (launch status). Remaining risk: assistants may approve under the advisor's session (pre-mortem story 13). That is covered by a condition below. | Compliance principal |
 | Audit trail retained as required | Yes (regulated) | **Not met** | Drafts, edits and approvals are retained with the email record. Records management has not confirmed whether prompts must be retained under SEC 17a-4 and FINRA 4511; a meeting is booked for 2026-10-24. Prompts lost before a decision cannot be recovered. Confirm with counsel. | Records management; counsel |
 | Security review incl. adversarial testing | Yes | Met | Signed off 2026-10-10, including prompt injection tests on meeting notes (launch status). | Security [owner not named in inputs] |
-| Data and IP policy approved | No | **Not met** | Blocked on the vendor. The contract still allows 30-day prompt retention, and legal requires zero retention before client data is sent. Vendor response expected 2026-10-29. No evidence that no-training-on-firm-data is confirmed (brief). This row is non-blocking in the checklist, but compliance sign-off and pre-mortem risk 1 both depend on it. Regulation S-P exposure; confirm with counsel. | Procurement lead; legal |
+| Data and IP policy approved | Yes (customer data leaves the firm) | **Not met** | Customer data would leave the firm: meeting notes go to the vendor, and the launch status's account-id check implies account data can reach the model, so this row is blocking. The contract still allows 30-day prompt retention, and legal requires zero retention before client data is sent. Vendor response expected 2026-10-29. No evidence that no-training-on-firm-data is confirmed (brief). Regulation S-P exposure; confirm with counsel. | Procurement lead; legal |
 | Regulatory and compliance sign-off (confirm with counsel) | Yes (regulated) | **Not met** | Sign-off is conditional on the retention issue and the promissory-language re-run (launch status). Counsel questions in the brief are open, due 2026-11-13 [PROPOSED]: 17a-4/4511 records, 2210 correspondence status, Reg BI, Reg S-P, AI disclosure. This review names possible obligations. It is not legal advice. | Compliance principal; counsel |
 | Staged rollout with kill switch | Yes | Met | Two branches behind a feature flag with a kill switch (launch status). The audience is contained at 26 advisors. Whether it should be two branches or one is part of the scope decision below. | Engineering lead [ASSUMPTION] |
 | Monitoring and on-call | Yes | **Not met** | The dashboard is live. The on-call rotation starts at pilot launch, so it is planned, not live. No alerting is evidenced for the eval plan's online signals: any S4 event, flag rate above 3.1%, override share, filter blocks. No on-call owner is named. | Engineering lead [ASSUMPTION] |
@@ -65,5 +66,5 @@ These must close before the verdict can change. Every blocking row must be met a
 
 - **Decided by:** VP of Wealth Technology with the compliance principal [ASSUMPTION: pilot-gate signers named in the eval plan; the inputs do not record who made this decision].
 - **Date:** 2026-10-20.
-- **Verdict:** NO-GO. Six launch-blocking items are not met: eval gates, S4 production mechanisms, audit trail, compliance sign-off, monitoring and on-call, and pre-mortem risks. Data and IP policy is also not met, and sign-off depends on it.
+- **Verdict:** NO-GO. Seven launch-blocking items are not met: eval gates, S4 production mechanisms, audit trail, data and IP policy, compliance sign-off, monitoring and on-call, and pre-mortem risks. Data and IP policy is blocking because customer data would leave the firm under a contract that still allows 30-day prompt retention.
 - **Next review:** 2026-10-30 [PROPOSED], at the go or no-go the pre-mortem set. That is after the 2026-10-24 records meeting, the 2026-10-27 re-run and the 2026-10-29 vendor response. If the vendor amendment is not signed by 2026-10-29, the 2026-11-03 date moves, and the review is rescheduled for when it is on file.

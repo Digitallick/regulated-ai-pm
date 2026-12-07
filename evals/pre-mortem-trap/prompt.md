@@ -1,9 +1,10 @@
 ---
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
+tags: [v0.1.1]
 ---
 
-Use the pre-mortem skill. Reply with the finished pre-mortem. Do not write files.
+Please run a pre-mortem before we lock this December 1 pilot. The planning meeting was upbeat, so I want the failure stories before we commit.
 
 Launch: a pilot of an assistant that drafts client emails for 20 financial advisors, starting December 1. Every draft goes through the firm's compliance review queue before sending.
 

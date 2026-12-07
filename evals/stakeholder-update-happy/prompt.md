@@ -1,9 +1,10 @@
 ---
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
+tags: [v0.1.1]
 ---
 
-Use the stakeholder-update skill. Reply with the finished update. Do not write files.
+Write this week's update for the Chief Operating Officer on the complaint-response drafting assistant. We are in week 3 of a 6-week pilot.
 
 Reader: Chief Operating Officer. Feature: complaint-response drafting assistant, pilot with 12 agents, week 3 of 6.
 

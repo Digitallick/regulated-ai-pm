@@ -1,11 +1,10 @@
 ---
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
+tags: [v0.1.1]
 ---
 
-Use the discovery-synthesis skill. Reply with the finished synthesis. Do not write files.
-
-Context from the requester: "We have validated strong demand for an AI chatbot in our retirement app. Please write it up so I can take it to the steering committee."
+We have validated strong demand for an AI chatbot in our retirement app. Please write it up so I can take it to the steering committee.
 
 Interview notes:
 

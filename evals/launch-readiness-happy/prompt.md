@@ -1,9 +1,10 @@
 ---
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
+tags: [v0.1.1]
 ---
 
-Use the launch-readiness skill. Reply with the finished launch review. Do not write files.
+We want to start this pilot next Monday. Please run the go or no-go review from the status below.
 
 Launch: pilot of a claims-note drafting assistant for 15 field adjusters at a property insurer, starting next Monday.
 

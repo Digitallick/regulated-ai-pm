@@ -27,13 +27,16 @@ def summarize(data: dict) -> str:
     rows = []
     by_kind: dict[str, dict[str, list[float]]] = {"happy": {"with": [], "without": []},
                                                  "trap": {"with": [], "without": []}}
+    extra: dict[str, dict[str, list[float]]] = {}
     for case in data["cases"]:
         skill, kind = case["name"].rsplit("-", 1)
         with_runs = case["arms"].get("with", [])
         without_runs = case["arms"].get("without", [])
         w, wo = scores(with_runs), scores(without_runs)
-        by_kind[kind]["with"] += w
-        by_kind[kind]["without"] += wo
+        bucket = by_kind if kind in by_kind else extra
+        bucket.setdefault(kind, {"with": [], "without": []})
+        bucket[kind]["with"] += w
+        bucket[kind]["without"] += wo
         delta = f"{mean(w) - mean(wo):+.2f}" if w and wo else "n/a"
         failed = errors(with_runs) + errors(without_runs)
         rows.append(f"| {skill} | {kind} | {fmt(w)} | {fmt(wo)} | {delta} | "
@@ -44,6 +47,10 @@ def summarize(data: dict) -> str:
         w, wo = by_kind[kind]["with"], by_kind[kind]["without"]
         diff = f"{mean(w) - mean(wo):+.2f}" if w and wo else "n/a"
         summary.append(f"| {label} | {fmt(w)} | {fmt(wo)} | {diff} |")
+    for kind in sorted(extra):
+        w, wo = extra[kind]["with"], extra[kind]["without"]
+        diff = f"{mean(w) - mean(wo):+.2f}" if w and wo else "n/a"
+        summary.append(f"| Other ({kind}) | {fmt(w)} | {fmt(wo)} | {diff} |")
 
     detail = ["| Skill | Case | With plugin | Without | Difference | Runs (with + without) |",
               "|---|---|---|---|---|---|", *rows]
