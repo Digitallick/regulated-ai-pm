@@ -13,7 +13,7 @@ Seven launch-blocking items are not met. The ones that decide it:
 - Data and IP policy is not approved, and it blocks this launch because customer data would leave the firm. The vendor contract still allows 30-day prompt retention. Legal requires zero retention before client data is sent.
 - Compliance sign-off is conditional.
 - Alerting and a named on-call owner are not in place.
-- Four of the five launch-blocking risks from the pre-mortem are still open. The biggest is that the launch status and the brief describe different products. The brief is one branch with notes only. The launch status is two branches with an account-id check, which implies account data reaches the model.
+- All five launch-blocking risks in the pre-mortem are still open: vendor retention, the promissory-language gate, the scope conflict, the missing success threshold and comparison branch, and whether prompts are records. The biggest is the scope conflict. The brief is one branch with notes only. The launch status is two branches with an account-id check, which implies account data reaches the model.
 
 The 2026-11-03 start does not change this. The earliest re-review is 2026-10-30 [PROPOSED]. That is after the eval re-run on 2026-10-27 and the vendor response on 2026-10-29.
 

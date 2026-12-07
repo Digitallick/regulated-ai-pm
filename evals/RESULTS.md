@@ -45,7 +45,7 @@ python scripts/summarize_evals.py evals/results/v0.1.1.json
 
 ## Split by what the judges check
 
-Many happy-path criteria check this kit's own conventions (the 11-star exercise, the five named guardrail areas, `[ILLUSTRATIVE]` labels, the 3-sources-and-2-roles rule, tiger and elephant triage). A model without the plugin cannot know these, so the headline happy-path score overstates the gap. [`conventions.json`](conventions.json) lists the 17 of 39 criteria classified as conventions; the rest are general standards (cite sources, invent no numbers, report disagreement, name who reviews, give options with a recommendation).
+Many happy-path criteria check this kit's own conventions (the 11-star exercise, the five named guardrail areas, `[ILLUSTRATIVE]` labels, the 3-sources-and-2-roles rule, tiger and elephant triage). A model without the plugin cannot know these, so the headline happy-path score overstates the gap. The v0.1.0 run classified 17 of 39 happy-path criteria as conventions. The rest were general standards (cite sources, invent no numbers, report disagreement, name who reviews, give options with a recommendation). [`conventions.json`](conventions.json) now has 22 entries: those 17, plus five graders on regression cases that have not been run (job stories, evidence roles, the 400-word cap, tiger fields, and launch-blocking order). The 28/34 row below is the v0.1.0 measurement of the original 17, two runs each. It does not include the five new entries.
 
 | Judge checks | With plugin | Without |
 |---|---|---|
