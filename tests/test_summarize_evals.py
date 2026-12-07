@@ -26,6 +26,17 @@ def test_errored_runs_are_excluded_from_scores():
     assert se.scores([run(1), run(0, "x")]) == [1]
 
 
+def test_other_case_kinds_stay_out_of_the_headline():
+    data = {"cases": [
+        {"name": "pr-faq-trap", "arms": {"with": [run(1)], "without": [run(0)]}},
+        {"name": "pr-faq-negative", "arms": {"with": [run(1)], "without": [run(1)]}},
+    ]}
+    out = se.summarize(data)
+    assert "| Trap cases (judgement) | 1.00 | 0.00 | +1.00 |" in out
+    assert "| Other (negative) | 1.00 | 1.00 | +0.00 |" in out
+    assert "| pr-faq | negative | 1.00 | 1.00 | +0.00 | 1 + 1 |" in out
+
+
 def g(name, passed, scored=True):
     return {"name": name, "passed": passed, "scored": scored}
 

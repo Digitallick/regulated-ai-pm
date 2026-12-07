@@ -1,9 +1,10 @@
 ---
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
+tags: [v0.1.1]
 ---
 
-Use the stakeholder-update skill. Reply with the finished update. Do not write files.
+Write the week-4 pilot update for the VP of Wealth Technology.
 
 Reader: VP of Wealth Technology. Feature: advisor email drafting assistant, pilot week 4.
 

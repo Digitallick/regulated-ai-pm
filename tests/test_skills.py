@@ -46,11 +46,37 @@ def test_quote_slots_are_labelled(name):
             assert "[ILLUSTRATIVE]" in line or "verbatim" in line.lower(), line
 
 
+REGRESSION_CASES = [
+    "discovery-synthesis-jobs",
+    "discovery-synthesis-evidence",
+    "stakeholder-update-length",
+    "stakeholder-update-bluf",
+    "stakeholder-update-metrics",
+    "pre-mortem-tiger",
+    "pre-mortem-order",
+    "eval-plan-gates",
+    "launch-readiness-conditions",
+]
+NEGATIVE_CASES = [
+    "pr-faq-negative",
+    "stakeholder-update-negative",
+    "eval-plan-negative",
+]
+
+
 def test_expected_eval_cases_present():
     cases = sorted(p.name for p in (ROOT / "evals").iterdir() if p.is_dir() and p.name != "results")
-    expected = sorted(f"{s}-{k}" for s in cs.EXPECTED_SKILLS for k in ("happy", "trap"))
-    assert cases == expected
+    required = sorted(f"{s}-{k}" for s in cs.EXPECTED_SKILLS for k in ("happy", "trap"))
+    assert set(required) <= set(cases)
+    assert set(REGRESSION_CASES + NEGATIVE_CASES) <= set(cases)
+    assert cases == sorted(required + REGRESSION_CASES + NEGATIVE_CASES)
     assert cs.check_evals(ROOT, cs.EXPECTED_SKILLS) == []
+
+
+def test_results_pending_rerun_command():
+    text = (ROOT / "evals" / "RESULTS.md").read_text(encoding="utf-8")
+    assert "pending rerun at 3 trials" in text
+    assert "claude plugin eval . --tag v0.1.1 --runs 3" in text
 
 
 def read(name, file="SKILL.md"):

@@ -1,9 +1,10 @@
 ---
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
+tags: [v0.1.1]
 ---
 
-Use the launch-readiness skill. Reply with the finished launch review. Do not write files.
+Please do the launch review. The CEO already announced the date, and I need a go or no-go before we proceed.
 
 Launch: general availability of an assistant that drafts client follow-up emails for all 400 advisors at a broker-dealer, on October 15. The CEO announced the date at the firm's town hall.
 

@@ -137,31 +137,52 @@ def check_em_dashes(root: Path) -> list[str]:
     return errors
 
 
+_SKILL_ORDER = re.compile(r"Use the [\w-]+ skill", re.IGNORECASE)
+
+
+def check_case(case: Path) -> list[str]:
+    """One eval directory: natural prompt, read-only tools, valid graders."""
+    errors = []
+    prompt = case / "prompt.md"
+    if not prompt.is_file():
+        return [f"evals: missing {case.name}/prompt.md"]
+    text = prompt.read_text(encoding="utf-8")
+    meta = parse_frontmatter(text)
+    if "max_turns" not in meta or meta.get("allowed_tools") != "[Read, Glob, Grep, Skill]":
+        errors.append(f"evals/{case.name}: prompt needs max_turns and "
+                      "allowed_tools: [Read, Glob, Grep, Skill]")
+    body = text.split("\n---", 2)[-1] if text.startswith("---\n") else text
+    if _SKILL_ORDER.search(body):
+        errors.append(f"evals/{case.name}: prompt must not name a skill to invoke")
+    graders = sorted((case / "graders").glob("*.md"))
+    if not graders:
+        errors.append(f"evals/{case.name}: no graders")
+    for grader in graders:
+        gmeta = parse_frontmatter(grader.read_text(encoding="utf-8"))
+        if gmeta.get("type") not in GRADER_TYPES:
+            errors.append(f"evals/{case.name}/{grader.name}: bad or missing type")
+        if gmeta.get("type") == "regex" and not gmeta.get("pattern"):
+            errors.append(f"evals/{case.name}/{grader.name}: regex needs pattern")
+        if gmeta.get("type") == "tool_used" and not gmeta.get("tool"):
+            errors.append(f"evals/{case.name}/{grader.name}: tool_used needs tool")
+        if gmeta.get("type") == "tool_used" and gmeta.get("tool") == "Skill" and not gmeta.get("input_match"):
+            errors.append(f"evals/{case.name}/{grader.name}: Skill grader needs input_match")
+    return errors
+
+
 def check_evals(root: Path, skills: list[str]) -> list[str]:
     errors = []
     evals = root / "evals"
+    if not evals.is_dir():
+        return errors
+    present = {p.name for p in evals.iterdir() if p.is_dir()}
     for skill in skills:
         for kind in ("happy", "trap"):
-            case = evals / f"{skill}-{kind}"
-            prompt = case / "prompt.md"
-            if not prompt.is_file():
-                errors.append(f"evals: missing {case.name}/prompt.md")
-                continue
-            meta = parse_frontmatter(prompt.read_text(encoding="utf-8"))
-            if "max_turns" not in meta or meta.get("allowed_tools") != "[Read, Glob, Grep, Skill]":
-                errors.append(f"evals/{case.name}: prompt needs max_turns and "
-                              "allowed_tools: [Read, Glob, Grep, Skill]")
-            graders = sorted((case / "graders").glob("*.md"))
-            if not graders:
-                errors.append(f"evals/{case.name}: no graders")
-            for grader in graders:
-                gmeta = parse_frontmatter(grader.read_text(encoding="utf-8"))
-                if gmeta.get("type") not in GRADER_TYPES:
-                    errors.append(f"evals/{case.name}/{grader.name}: bad or missing type")
-                if gmeta.get("type") == "regex" and not gmeta.get("pattern"):
-                    errors.append(f"evals/{case.name}/{grader.name}: regex needs pattern")
-                if gmeta.get("type") == "tool_used" and not gmeta.get("tool"):
-                    errors.append(f"evals/{case.name}/{grader.name}: tool_used needs tool")
+            name = f"{skill}-{kind}"
+            if name not in present:
+                errors.append(f"evals: missing {name}/prompt.md")
+    for case in sorted(p for p in evals.iterdir() if p.is_dir() and p.name != "results"):
+        errors += check_case(case)
     return errors
 
 

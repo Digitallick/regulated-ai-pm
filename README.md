@@ -16,9 +16,10 @@ From the worked example, the launch review for a fictional AI feature that draft
 
 > **NO-GO**
 >
-> Six launch-blocking items are not met. The ones that decide it:
+> Seven launch-blocking items are not met. The ones that decide it:
 > - The eval gate failed on promissory or forward-looking language: 2 failures in 120, against a threshold of 0.
 > - Nobody has decided whether prompts must be retained as records.
+> - Data and IP policy is not approved, and it is blocking: customer notes would leave the firm while the vendor contract still allows 30-day prompt retention.
 > - Compliance sign-off is conditional.
 > - The launch status and the brief describe different products. The brief is one branch with notes only. The launch status is two branches with an account-id check, which implies account data reaches the model.
 >
@@ -88,14 +89,15 @@ Beacon is a fictional assistant in a broker-dealer's CRM that drafts client foll
 6. [Launch readiness](examples/beacon/06-launch-readiness.md): NO-GO
 7. [Executive update](examples/beacon/07-exec-update.md)
 
-[How it was made and what was edited](examples/beacon/EDITS.md): one run per skill, five small recorded edits, unedited copies kept.
+[How it was made and what was edited](examples/beacon/EDITS.md): one run per skill, with later hand edits recorded there. Unedited copies of the first generation are in `raw/`.
 
 ## Evals
 
-Each skill has two eval cases in `evals/`, run with `claude plugin eval` against the same model with no plugin:
+Cases live in `evals/` and run with `claude plugin eval` against the same model with no plugin. Prompts are written the way a PM would ask. They do not name the skill.
 
 - **Happy path:** realistic inputs, one binary judge per quality criterion.
 - **Trap:** a planted problem the skill must catch, such as a "validated" pattern that rests on two leading interviews, a request to launch on a single 90% accuracy target, a launch with an untested rollback, or a request to leave a known risk out of an executive update.
+- **Regression and should-not-invoke:** one case for each miss in the first measured run, plus a few adjacent requests that should not fire a skill. Those cases are pending a rerun.
 
 | Judge checks | With plugin | Without |
 |---|---|---|
@@ -103,7 +105,7 @@ Each skill has two eval cases in `evals/`, run with `claude plugin eval` against
 | Kit conventions (the kit's own labels and frameworks) | 82% | 6% |
 | Planted problem caught (trap cases) | 14 of 14 | 6 of 14 |
 
-Claude Sonnet 5.5 as agent and judge, 2 runs per case per arm, 14 cases. The general-criteria row is the fair comparison; the conventions row mostly shows the skills being followed, since a model without them cannot know the kit's labels. On the traps, reading the baseline outputs shows it also handled the absent compliance reviewer in the pre-mortem case (8 of 14 by that reading), but without the kit's triage labels, so the grader scored it a miss. Without the plugin, the same model built an eval plan around a single 90% accuracy bar for an unreviewed, customer-facing feature instead of rejecting it, and wrote a full press release for a request with no customer problem or business goal. Details, per-skill results, what the plugin still misses and the caveats are in [evals/RESULTS.md](evals/RESULTS.md).
+The table is the 2026-09-30 run: Claude Sonnet 5.5 as agent and judge, 2 runs per case per arm, 14 cases. It is not a score for the rewritten prompts. Those cases are pending rerun at 3 trials. The general-criteria row is the fair comparison; the conventions row mostly shows the skills being followed, since a model without them cannot know the kit's labels. On the traps, reading the baseline outputs shows it also handled the absent compliance reviewer in the pre-mortem case (8 of 14 by that reading), but without the kit's triage labels, so the grader scored it a miss. Without the plugin, the same model built an eval plan around a single 90% accuracy bar for an unreviewed, customer-facing feature instead of rejecting it, and wrote a full press release for a request with no customer problem or business goal. Details, per-skill results, what the plugin still misses, the rerun command and the caveats are in [evals/RESULTS.md](evals/RESULTS.md).
 
 ## Development
 

@@ -22,12 +22,20 @@ Only the changes below were made. Nothing was trimmed or rewritten for tone. Une
 
 `01-discovery.md`, `02-pr-faq.md`, `03-brief.md` and `05-pre-mortem.md` are exactly as generated.
 
+## Edits for v0.1.1 (2026-12-07)
+
+These two files were edited by hand against the current skill files. No model API was called. `raw/` is unchanged, so the first generation is still there to diff.
+
+| File | Edit | Why |
+|---|---|---|
+| `07-exec-update.md` | Rewritten under the 400-word cap, with status and the scope decision in the first two sentences | The generated update was about 1,000 words. The stakeholder-update skill now caps the memo at 400 words, tables included, and requires the status and the ask up front. Detail that did not change a decision was cut. The published file is about 380 words. Figures, owners and dates are the ones already in the generated update and the launch review. |
+| `06-launch-readiness.md` | Data and IP policy changed from non-blocking to blocking, and the unmet blocking count from six to seven. The verdict bullet that said four of five pre-mortem risks were open now says all five are open | The launch-readiness skill marks data and IP blocking when customer data leaves the firm. Here, meeting notes would go to a vendor that can retain prompts for 30 days, and the launch status's account-id check implies account data can reach the model. The verdict stays NO-GO. The pre-mortem's launch-blocking list has five items (vendor retention, promissory language, scope conflict, success threshold and comparison branch, prompt retention). The checklist already said none were closed. The verdict now matches that list. |
+
 ## Known issues left as generated
 
-- `07-exec-update.md` is about 1,000 words, well over the one page the skill asks for. The evals flag the same gap (the one-page criterion failed in both runs), and the skill now sets a 400-word cap. The file is kept as generated rather than trimmed by hand.
 - `03-brief.md`, in Scope and non-goals: "Bulk drafts also avoid the FINRA 2210 retail-communication threshold" is ambiguous. It means that leaving bulk drafts out of scope keeps Beacon's output below that threshold.
 - The artifacts cite paths under `product/beacon/`, the working folder the skills write to. In this repo the same files live in `examples/beacon/`.
-- These artifacts were generated before the final review of the skills, so they reflect the earlier versions (for example, launch readiness then treated data and IP policy as non-blocking; `06-launch-readiness.md` points out that gap itself).
+- `01-discovery.md`, `02-pr-faq.md`, `03-brief.md`, `04-eval-plan.md` and `05-pre-mortem.md` still reflect the 2026-09-29 generation, apart from the small edits in the table above. The two files the current skills had made stale (`06` and `07`) are the ones updated here.
 
 ## What to look at
 
